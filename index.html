@@ -1,0 +1,988 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0f1a">
+  <title>Nova Blue — Premium 3D Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0b0f1a; --bg-alt:#0e1424; --text:#e6f2ff; --muted:#9db7cc; --blue:#00b3ff; --blue-2:#2dd4ff; --glow:rgba(0,179,255,0.6); --neon:#36c9ff; --sidebar-w:300px }
+    * { box-sizing:border-box }
+    html,body { height:100%; background:var(--bg); color:var(--text); scroll-behavior:smooth }
+    body { margin:0; font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Helvetica,Arial,sans-serif }
+    .container { width:92%; max-width:1200px; margin:0 auto }
+    .gradient-bg { position:fixed; inset:0; background: radial-gradient(1200px 800px at 20% 10%, rgba(0,179,255,0.15), transparent 60%), radial-gradient(1000px 600px at 80% 30%, rgba(45,212,255,0.12), transparent 60%), linear-gradient(180deg, rgba(0,0,0,0.2), transparent 30%), linear-gradient(180deg, rgba(0,0,0,0.5), rgba(0,0,0,0.6)); pointer-events:none }
+    .grid-overlay { position:fixed; inset:0; z-index:1; background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 80px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 80px);
+      mix-blend-mode:soft-light; animation:gridMove 40s linear infinite; pointer-events:none }
+    @keyframes gridMove { 0% { background-position:0 0, 0 0 } 100% { background-position:0 800px, 800px 0 } }
+    .site-header { position:fixed; top:0; left:0; right:0; z-index:50; backdrop-filter:blur(12px); background:rgba(9,12,22,0.6); border-bottom:1px solid rgba(255,255,255,0.06) }
+    .site-header .container { display:flex; align-items:center; justify-content:space-between; padding:16px 0 }
+    .brand { font-weight:700; letter-spacing:.6px; font-size:20px }
+    .brand span { color:var(--blue) }
+    .nav a { color:var(--muted); text-decoration:none; margin:0 12px; transition:color 200ms ease, text-shadow 200ms ease }
+    .nav a:hover { color:var(--text); text-shadow:0 0 12px var(--glow) }
+    .cta { color:var(--text); text-decoration:none; padding:10px 16px; border-radius:12px; border:1px solid rgba(255,255,255,0.1); background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)); box-shadow:0 0 24px rgba(0,179,255,0.15); transition:transform 200ms ease, box-shadow 200ms ease }
+    .cta:hover { transform:translateY(-2px); box-shadow:0 0 48px rgba(0,179,255,0.25) }
+    .hero { position:relative; min-height:100vh; display:grid; place-items:center; padding-top:80px }
+    .hero-orb { position:absolute; inset:0; z-index:0; display:grid; place-items:center; perspective:1000px; overflow:hidden }
+    .orb { width:52vmin; height:52vmin; border-radius:50%; background:
+      radial-gradient(60% 60% at 40% 35%, rgba(0,179,255,0.45), transparent 60%),
+      radial-gradient(60% 60% at 60% 65%, rgba(45,212,255,0.35), transparent 60%),
+      conic-gradient(from 180deg at 50% 50%, rgba(255,255,255,0.12), rgba(0,0,0,0.0) 25%, rgba(255,255,255,0.12) 50%, rgba(0,0,0,0.0) 75%, rgba(255,255,255,0.12));
+      box-shadow: 0 0 80px rgba(0,179,255,0.25), inset 0 0 60px rgba(0,179,255,0.15);
+      transform-style:preserve-3d; animation: spin 22s linear infinite, float 8s ease-in-out infinite }
+    .orb::before { content:""; position:absolute; inset:-6%; border-radius:50%; background: radial-gradient(60% 60% at 30% 35%, rgba(255,255,255,0.18), rgba(255,255,255,0.02)); filter:blur(8px) }
+    .orb::after { content:""; position:absolute; inset:12%; border-radius:50%; background: radial-gradient(50% 50% at 50% 50%, rgba(0,179,255,0.25), transparent 70%) }
+    @keyframes spin { to { transform: rotateY(360deg) rotateX(360deg) } }
+    @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-1.5vmin) } }
+    .ring { position:absolute; border-radius:50%; border:1px solid rgba(255,255,255,0.08); box-shadow:0 0 40px rgba(0,179,255,0.12) }
+    .r1 { width:70vmin; height:70vmin; animation: ringSpin 30s linear infinite }
+    .r2 { width:85vmin; height:85vmin; animation: ringSpinRev 36s linear infinite }
+    .r3 { width:100vmin; height:100vmin; animation: ringPulse 6s ease-in-out infinite }
+    @keyframes ringSpin { to { transform: rotateZ(360deg) rotateX(25deg) } }
+    @keyframes ringSpinRev { to { transform: rotateZ(-360deg) rotateX(-25deg) } }
+    @keyframes ringPulse { 0%,100% { transform: scale(0.98) } 50% { transform: scale(1.02) } }
+    .hero-content { position:relative; z-index:10; text-align:center; padding:24px; border-radius:20px; backdrop-filter:blur(10px); background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02)); border:1px solid rgba(255,255,255,0.08); box-shadow:0 20px 60px rgba(0,0,0,0.4), 0 0 60px rgba(0,179,255,0.15) }
+    .hero h1 { font-size:clamp(36px,6vw,72px); line-height:1.05; margin:0 0 16px; text-shadow:0 0 24px rgba(0,179,255,0.25) }
+    .hero p { margin:0 0 24px; color:var(--muted); font-size:18px }
+    .actions { display:flex; gap:12px; justify-content:center }
+    .btn { display:inline-flex; align-items:center; justify-content:center; height:44px; padding:0 18px; border-radius:12px; border:1px solid rgba(255,255,255,0.08); text-decoration:none; color:var(--text); transition:transform 180ms ease, background 180ms ease, box-shadow 180ms ease }
+    .btn.primary { background:linear-gradient(180deg, rgba(0,179,255,0.6), rgba(0,179,255,0.2)); box-shadow:0 10px 30px rgba(0,179,255,0.3) }
+    .btn.ghost { background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)) }
+    .btn:hover { transform:translateY(-1px) }
+    .features { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; padding:80px 0 }
+    .feature-card { padding:24px; border-radius:18px; background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); border:1px solid rgba(255,255,255,0.08); box-shadow:0 10px 30px rgba(0,0,0,0.3); transition:transform 200ms ease, box-shadow 200ms ease }
+    .feature-card:hover { transform:translateY(-4px); box-shadow:0 20px 60px rgba(0,179,255,0.18) }
+    .feature-card h3 { margin:12px 0 6px }
+    .feature-card p { margin:0; color:var(--muted) }
+    .icon { width:48px; height:48px; border-radius:14px; background:linear-gradient(135deg, rgba(0,179,255,0.9), rgba(45,212,255,0.6)); box-shadow:0 0 24px var(--glow) }
+    .showcase h2 { font-size:28px; margin:0 0 18px }
+    .showcase .grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:16px }
+    .card { border-radius:18px; overflow:hidden; background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); border:1px solid rgba(255,255,255,0.08); box-shadow:0 10px 30px rgba(0,0,0,0.3); transition:transform 200ms ease, box-shadow 200ms ease; perspective:800px }
+    .thumb { height:160px; background: radial-gradient(120px 80px at 20% 30%, rgba(0,179,255,0.5), transparent 60%), radial-gradient(120px 80px at 80% 20%, rgba(45,212,255,0.4), transparent 60%), linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)) }
+    .info { padding:14px 16px 18px }
+    .info p { color:var(--muted); margin:6px 0 0 }
+    .card:hover { transform: translateY(-4px) rotateX(2deg) rotateY(-2deg); box-shadow:0 20px 60px rgba(0,179,255,0.18) }
+    .now-playing { padding:80px 0; display:grid; place-items:center }
+    .vinyl { width:240px; height:240px; border-radius:50%; background:
+      radial-gradient(closest-side, rgba(0,179,255,0.15), transparent 70%),
+      repeating-radial-gradient(circle at center, rgba(255,255,255,0.06) 0 2px, rgba(0,0,0,0) 2px 4px),
+      radial-gradient(closest-side, rgba(0,0,0,0.6), rgba(0,0,0,0.8));
+      box-shadow: 0 0 80px rgba(0,179,255,0.18), inset 0 0 60px rgba(0,179,255,0.12);
+      position:relative; animation: rotateDisc 22s linear infinite }
+    .vinyl::after { content:""; position:absolute; inset:34%; border-radius:50%; background:
+      radial-gradient(closest-side, rgba(255,255,255,0.08), rgba(255,255,255,0.02)),
+      conic-gradient(from 180deg, rgba(0,179,255,0.6), rgba(45,212,255,0.3), rgba(0,179,255,0.6));
+      box-shadow:0 0 40px rgba(0,179,255,0.14) }
+    .spindle { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:8px; height:8px; border-radius:50%; background:#cfe8ff; box-shadow:0 0 12px rgba(0,179,255,0.6) }
+    @keyframes rotateDisc { to { transform: rotate(360deg) } }
+    .player { margin-top:20px; width:100%; max-width:560px; padding:16px; border-radius:18px; background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); border:1px solid rgba(255,255,255,0.08); box-shadow:0 10px 30px rgba(0,0,0,0.3) }
+    .player audio { width:100% }
+    .visualizer { padding:80px 0 }
+    .bars { display:flex; gap:8px; align-items:flex-end; height:120px; perspective:800px }
+    .bar { width:10px; background:linear-gradient(180deg, rgba(0,179,255,0.8), rgba(45,212,255,0.3)); border-radius:8px; transform-origin:bottom; animation: beat 1.2s ease-in-out infinite; box-shadow:0 0 16px rgba(0,179,255,0.25) }
+    @keyframes beat { 0%,100% { transform: scaleY(0.4) rotateX(8deg) } 50% { transform: scaleY(1.2) rotateX(0deg) } }
+    .bar:nth-child(3n) { animation-duration: 1.4s }
+    .bar:nth-child(4n) { animation-duration: 1.1s }
+    .bar:nth-child(5n) { animation-duration: 1.6s }
+    .cube-section { padding:80px 0 }
+    .cube-scene { display:grid; place-items:center; perspective:1000px }
+    .cube { width:220px; height:220px; position:relative; transform-style:preserve-3d; animation: cubeSpin 24s linear infinite; box-shadow:0 20px 60px rgba(0,0,0,0.4) }
+    .face { position:absolute; width:220px; height:220px; display:grid; place-items:center; font-weight:600; letter-spacing:.6px; color:#e6f2ff; background:
+      linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)),
+      radial-gradient(120px 80px at 20% 30%, rgba(0,179,255,0.4), transparent 60%),
+      radial-gradient(120px 80px at 80% 20%, rgba(45,212,255,0.3), transparent 60%);
+      border:1px solid rgba(255,255,255,0.08) }
+    .front { transform: translateZ(110px) }
+    .back { transform: rotateY(180deg) translateZ(110px) }
+    .right { transform: rotateY(90deg) translateZ(110px) }
+    .left { transform: rotateY(-90deg) translateZ(110px) }
+    .top { transform: rotateX(90deg) translateZ(110px) }
+    .bottom { transform: rotateX(-90deg) translateZ(110px) }
+    @keyframes cubeSpin { to { transform: rotateX(360deg) rotateY(360deg) } }
+    .pricing { padding:80px 0 }
+    .pricing .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px }
+    .price-card { padding:28px; border-radius:18px; background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); border:1px solid rgba(255,255,255,0.08); box-shadow:0 10px 30px rgba(0,0,0,0.3); text-align:center }
+    .price { font-size:32px; margin:10px 0 6px; color:var(--blue-2) }
+    .tier { font-weight:600; letter-spacing:.4px }
+    .pricing ul { list-style:none; padding:0; margin:16px 0 0; color:var(--muted) }
+    .pricing li { margin:8px 0 }
+    .testimonials { padding:80px 0 }
+    .testimonials .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px }
+    .quote { padding:24px; border-radius:18px; background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); border:1px solid rgba(255,255,255,0.08); box-shadow:0 10px 30px rgba(0,0,0,0.3) }
+    .quote p { margin:0 0 10px; color:var(--muted) }
+    .quote .author { color:var(--text); font-weight:600 }
+    .cta-section { text-align:center; padding:80px 0 }
+    .cta-section h2 { font-size:28px; margin:0 0 12px }
+    .site-footer { padding:28px 0 40px; margin-top:40px; border-top:1px solid rgba(255,255,255,0.06); background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)) }
+    .site-footer .container { display:flex; align-items:center; justify-content:space-between }
+    .legal { color:var(--muted) }
+    .sidebar { position:fixed; top:64px; left:0; width:var(--sidebar-w); bottom:0; z-index:40; backdrop-filter:blur(12px); background:rgba(9,12,22,0.6); border-right:1px solid rgba(255,255,255,0.06); padding:12px; overflow:auto }
+    .sidebar .title { font-weight:600; margin:0 0 8px }
+    .sidebar .search { width:100%; height:40px; border-radius:12px; border:1px solid rgba(255,255,255,0.08); background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); color:var(--text); padding:0 12px; margin-bottom:12px }
+    .sidebar .links a { display:block; color:var(--muted); text-decoration:none; padding:6px 8px; border-radius:10px; transition:background 180ms ease, color 180ms ease }
+    .sidebar .links a:hover { background:rgba(255,255,255,0.05); color:var(--text) }
+    .content-wrap { margin-left:var(--sidebar-w) }
+    .ai-intro { padding:80px 0 }
+    .ai-intro h2 { font-size:28px; margin:0 0 12px }
+    .ai-copy { display:grid; gap:12px; color:var(--muted) }
+    .tracks-section { padding:80px 0 }
+    .volume { border-radius:18px; background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); border:1px solid rgba(255,255,255,0.08); box-shadow:0 10px 30px rgba(0,0,0,0.3); overflow:hidden; margin-bottom:18px }
+    .volume summary { padding:14px 18px; cursor:pointer; font-weight:600; letter-spacing:.4px }
+    .volume[open] summary { color:var(--blue-2) }
+    .tracks { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; padding:18px }
+    .track { padding:14px; border-radius:14px; background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); border:1px solid rgba(255,255,255,0.08); box-shadow:0 10px 30px rgba(0,0,0,0.3); transition:transform 200ms ease, box-shadow 200ms ease }
+    .track:hover { transform:translateY(-2px) rotateX(1deg) rotateY(-1deg); box-shadow:0 20px 60px rgba(0,179,255,0.18) }
+    .track span { display:block; margin:0 0 8px; color:var(--text) }
+    .track audio { width:100% }
+    .anchor:target + .track { outline:2px solid var(--blue); box-shadow:0 0 40px rgba(0,179,255,0.28) }
+    @media (max-width:1024px) { .features { grid-template-columns:1fr 1fr } .showcase .grid { grid-template-columns:1fr 1fr } .pricing .grid { grid-template-columns:1fr 1fr } .testimonials .grid { grid-template-columns:1fr 1fr } }
+    @media (max-width:640px) { .nav { display:none } .sidebar { position:static; width:auto; border-right:none } .content-wrap { margin-left:0 } .features { grid-template-columns:1fr } .showcase .grid { grid-template-columns:1fr } .pricing .grid { grid-template-columns:1fr } .testimonials .grid { grid-template-columns:1fr } .hero-content { margin:0 12px } .orb { width:70vmin; height:70vmin } .tracks { grid-template-columns:1fr } }
+    .cube-section, .pricing { display:none }
+  </style>
+</head>
+<body>
+  <div class="gradient-bg"></div>
+  <div class="grid-overlay"></div>
+  <header class="site-header">
+    <div class="container">
+      <div class="brand">Nova<span>Blue</span></div>
+      <nav class="nav">
+        <a href="#features">Features</a>
+      </nav>
+      <a class="cta" href="#volume-1">Get Started</a>
+    </div>
+  </header>
+  <aside class="sidebar">
+    <div class="title">Search</div>
+    <input class="search" type="search" list="tracks-list" placeholder="Search tracks…">
+    <datalist id="tracks-list">
+      <option value="AI Track 001 — Neon Dawn">
+      <option value="AI Track 002 — Blue Pulse">
+      <option value="AI Track 003 — Glass Echo">
+      <option value="AI Track 004 — Midnight Grid">
+      <option value="AI Track 005 — Quantum Drift">
+      <option value="AI Track 006 — Steel Waves">
+      <option value="AI Track 007 — Sapphire Bloom">
+      <option value="AI Track 008 — Deep Cascade">
+      <option value="AI Track 009 — Orbital Light">
+      <option value="AI Track 010 — Neon Horizon">
+      <option value="AI Track 011 — Crystal Path">
+      <option value="AI Track 012 — Glass Depth">
+      <option value="AI Track 013 — Blue Circuit">
+      <option value="AI Track 014 — Shadow Bloom">
+      <option value="AI Track 015 — Velvet Current">
+      <option value="AI Track 016 — Lunar Steel">
+      <option value="AI Track 017 — Prism Echo">
+      <option value="AI Track 018 — Ocean Byte">
+      <option value="AI Track 019 — Night Logic">
+      <option value="AI Track 020 — Aurora Pulse">
+      <option value="AI Track 021 — Cobalt Drift">
+      <option value="AI Track 022 — Grid Bloom">
+      <option value="AI Track 023 — Neon Flow">
+      <option value="AI Track 024 — Blue Halo">
+      <option value="AI Track 025 — Sapphire Echo">
+      <option value="AI Track 026 — Crystal Bloom">
+      <option value="AI Track 027 — Velvet Grid">
+      <option value="AI Track 028 — Polar Light">
+      <option value="AI Track 029 — Steel Bloom">
+      <option value="AI Track 030 — Neon Mirage">
+      <option value="AI Track 031 — Deep Prism">
+      <option value="AI Track 032 — Quantum Glass">
+      <option value="AI Track 033 — Blue Orbit">
+      <option value="AI Track 034 — Night Pulse">
+      <option value="AI Track 035 — Ocean Prism">
+      <option value="AI Track 036 — Velvet Echo">
+      <option value="AI Track 037 — Aria Grid">
+      <option value="AI Track 038 — Cobalt Flow">
+      <option value="AI Track 039 — Neon Tide">
+      <option value="AI Track 040 — Prism Current">
+      <option value="AI Track 041 — Glass Orbit">
+      <option value="AI Track 042 — Blue Lattice">
+      <option value="AI Track 043 — Night Echo">
+      <option value="AI Track 044 — Ocean Byte">
+      <option value="AI Track 045 — Neon Bloom">
+      <option value="AI Track 046 — Steel Pulse">
+      <option value="AI Track 047 — Prism Halo">
+      <option value="AI Track 048 — Velvet Tide">
+      <option value="AI Track 049 — Crystal Dawn">
+      <option value="AI Track 050 — Quantum Horizon">
+      <option value="AI Track 051 — Neon Depth">
+      <option value="AI Track 052 — Blue Vector">
+      <option value="AI Track 053 — Glass River">
+      <option value="AI Track 054 — Midnight Path">
+      <option value="AI Track 055 — Quantum Flow">
+      <option value="AI Track 056 — Steel Orbit">
+      <option value="AI Track 057 — Sapphire Tide">
+      <option value="AI Track 058 — Deep Mirage">
+      <option value="AI Track 059 — Orbital Glow">
+      <option value="AI Track 060 — Neon Current">
+      <option value="AI Track 061 — Crystal Grid">
+      <option value="AI Track 062 — Glass Orbit">
+      <option value="AI Track 063 — Blue Logic">
+      <option value="AI Track 064 — Shadow Tide">
+      <option value="AI Track 065 — Velvet Bloom">
+      <option value="AI Track 066 — Lunar Echo">
+      <option value="AI Track 067 — Prism Drift">
+      <option value="AI Track 068 — Ocean Light">
+      <option value="AI Track 069 — Night Vector">
+      <option value="AI Track 070 — Aurora Flow">
+      <option value="AI Track 071 — Cobalt Orbit">
+      <option value="AI Track 072 — Grid Tide">
+      <option value="AI Track 073 — Neon Prism">
+      <option value="AI Track 074 — Blue Halo">
+      <option value="AI Track 075 — Sapphire Echo">
+      <option value="AI Track 076 — Crystal Depth">
+      <option value="AI Track 077 — Velvet Grid">
+      <option value="AI Track 078 — Polar Flow">
+      <option value="AI Track 079 — Steel Bloom">
+      <option value="AI Track 080 — Neon Mirage">
+      <option value="AI Track 081 — Deep Prism">
+      <option value="AI Track 082 — Quantum Glass">
+      <option value="AI Track 083 — Blue Orbit">
+      <option value="AI Track 084 — Night Pulse">
+      <option value="AI Track 085 — Ocean Prism">
+      <option value="AI Track 086 — Velvet Echo">
+      <option value="AI Track 087 — Aria Grid">
+      <option value="AI Track 088 — Cobalt Flow">
+      <option value="AI Track 089 — Neon Tide">
+      <option value="AI Track 090 — Prism Current">
+      <option value="AI Track 091 — Glass Orbit">
+      <option value="AI Track 092 — Blue Lattice">
+      <option value="AI Track 093 — Night Echo">
+      <option value="AI Track 094 — Ocean Byte">
+      <option value="AI Track 095 — Neon Bloom">
+      <option value="AI Track 096 — Steel Pulse">
+      <option value="AI Track 097 — Prism Halo">
+      <option value="AI Track 098 — Velvet Tide">
+      <option value="AI Track 099 — Crystal Dawn">
+      <option value="AI Track 100 — Quantum Horizon">
+      <option value="AI Track 101 — Neon Depth">
+      <option value="AI Track 102 — Blue Vector">
+      <option value="AI Track 103 — Glass River">
+      <option value="AI Track 104 — Midnight Path">
+      <option value="AI Track 105 — Quantum Flow">
+      <option value="AI Track 106 — Steel Orbit">
+      <option value="AI Track 107 — Sapphire Tide">
+      <option value="AI Track 108 — Deep Mirage">
+      <option value="AI Track 109 — Orbital Glow">
+      <option value="AI Track 110 — Neon Current">
+      <option value="AI Track 111 — Crystal Grid">
+      <option value="AI Track 112 — Glass Orbit">
+      <option value="AI Track 113 — Blue Logic">
+      <option value="AI Track 114 — Shadow Tide">
+      <option value="AI Track 115 — Velvet Bloom">
+      <option value="AI Track 116 — Lunar Echo">
+      <option value="AI Track 117 — Prism Drift">
+      <option value="AI Track 118 — Ocean Light">
+      <option value="AI Track 119 — Night Vector">
+      <option value="AI Track 120 — Aurora Flow">
+      <option value="AI Track 121 — Cobalt Orbit">
+      <option value="AI Track 122 — Grid Tide">
+      <option value="AI Track 123 — Neon Prism">
+      <option value="AI Track 124 — Blue Halo">
+      <option value="AI Track 125 — Sapphire Echo">
+      <option value="AI Track 126 — Crystal Depth">
+      <option value="AI Track 127 — Velvet Grid">
+      <option value="AI Track 128 — Polar Flow">
+      <option value="AI Track 129 — Steel Bloom">
+      <option value="AI Track 130 — Neon Mirage">
+      <option value="AI Track 131 — Deep Prism">
+      <option value="AI Track 132 — Quantum Glass">
+      <option value="AI Track 133 — Blue Orbit">
+      <option value="AI Track 134 — Night Pulse">
+      <option value="AI Track 135 — Ocean Prism">
+      <option value="AI Track 136 — Velvet Echo">
+      <option value="AI Track 137 — Aria Grid">
+      <option value="AI Track 138 — Cobalt Flow">
+      <option value="AI Track 139 — Neon Tide">
+      <option value="AI Track 140 — Prism Current">
+      <option value="AI Track 141 — Glass Orbit">
+      <option value="AI Track 142 — Blue Lattice">
+      <option value="AI Track 143 — Night Echo">
+      <option value="AI Track 144 — Ocean Byte">
+      <option value="AI Track 145 — Neon Bloom">
+      <option value="AI Track 146 — Steel Pulse">
+      <option value="AI Track 147 — Prism Halo">
+      <option value="AI Track 148 — Velvet Tide">
+      <option value="AI Track 149 — Crystal Dawn">
+      <option value="AI Track 150 — Quantum Horizon">
+      <option value="AI Track 151 — Neon Depth">
+      <option value="AI Track 152 — Blue Vector">
+      <option value="AI Track 153 — Glass River">
+      <option value="AI Track 154 — Midnight Path">
+      <option value="AI Track 155 — Quantum Flow">
+      <option value="AI Track 156 — Steel Orbit">
+      <option value="AI Track 157 — Sapphire Tide">
+      <option value="AI Track 158 — Deep Mirage">
+      <option value="AI Track 159 — Orbital Glow">
+      <option value="AI Track 160 — Neon Current">
+      <option value="AI Track 161 — Crystal Grid">
+      <option value="AI Track 162 — Glass Orbit">
+      <option value="AI Track 163 — Blue Logic">
+      <option value="AI Track 164 — Shadow Tide">
+      <option value="AI Track 165 — Velvet Bloom">
+      <option value="AI Track 166 — Lunar Echo">
+      <option value="AI Track 167 — Prism Drift">
+      <option value="AI Track 168 — Ocean Light">
+      <option value="AI Track 169 — Night Vector">
+      <option value="AI Track 170 — Aurora Flow">
+      <option value="AI Track 171 — Cobalt Orbit">
+      <option value="AI Track 172 — Grid Tide">
+      <option value="AI Track 173 — Neon Prism">
+      <option value="AI Track 174 — Blue Halo">
+      <option value="AI Track 175 — Sapphire Echo">
+      <option value="AI Track 176 — Crystal Depth">
+      <option value="AI Track 177 — Velvet Grid">
+      <option value="AI Track 178 — Polar Flow">
+      <option value="AI Track 179 — Steel Bloom">
+      <option value="AI Track 180 — Neon Mirage">
+      <option value="AI Track 181 — Deep Prism">
+      <option value="AI Track 182 — Quantum Glass">
+      <option value="AI Track 183 — Blue Orbit">
+      <option value="AI Track 184 — Night Pulse">
+      <option value="AI Track 185 — Ocean Prism">
+      <option value="AI Track 186 — Velvet Echo">
+      <option value="AI Track 187 — Aria Grid">
+      <option value="AI Track 188 — Cobalt Flow">
+      <option value="AI Track 189 — Neon Tide">
+      <option value="AI Track 190 — Prism Current">
+      <option value="AI Track 191 — Glass Orbit">
+      <option value="AI Track 192 — Blue Lattice">
+      <option value="AI Track 193 — Night Echo">
+      <option value="AI Track 194 — Ocean Byte">
+      <option value="AI Track 195 — Neon Bloom">
+      <option value="AI Track 196 — Steel Pulse">
+      <option value="AI Track 197 — Prism Halo">
+      <option value="AI Track 198 — Velvet Tide">
+      <option value="AI Track 199 — Crystal Dawn">
+      <option value="AI Track 200 — Quantum Horizon">
+    </datalist>
+    <div class="title">Volumes</div>
+    <div class="links">
+      <a href="#volume-1">Volume 1</a>
+      <a href="#vol1-001-010">V1 — 001–010</a>
+      <a href="#vol1-011-020">V1 — 011–020</a>
+      <a href="#vol1-021-030">V1 — 021–030</a>
+      <a href="#vol1-031-040">V1 — 031–040</a>
+      <a href="#vol1-041-050">V1 — 041–050</a>
+      <a href="#volume-2">Volume 2</a>
+      <a href="#vol2-051-060">V2 — 051–060</a>
+      <a href="#vol2-061-070">V2 — 061–070</a>
+      <a href="#vol2-071-080">V2 — 071–080</a>
+      <a href="#vol2-081-090">V2 — 081–090</a>
+      <a href="#vol2-091-100">V2 — 091–100</a>
+      <a href="#volume-3">Volume 3</a>
+      <a href="#vol3-101-110">V3 — 101–110</a>
+      <a href="#vol3-111-120">V3 — 111–120</a>
+      <a href="#vol3-121-130">V3 — 121–130</a>
+      <a href="#vol3-131-140">V3 — 131–140</a>
+      <a href="#vol3-141-150">V3 — 141–150</a>
+      <a href="#volume-4">Volume 4</a>
+      <a href="#vol4-151-160">V4 — 151–160</a>
+      <a href="#vol4-161-170">V4 — 161–170</a>
+      <a href="#vol4-171-180">V4 — 171–180</a>
+      <a href="#vol4-181-190">V4 — 181–190</a>
+      <a href="#vol4-191-200">V4 — 191–200</a>
+    </div>
+    <details class="all-links">
+      <summary>All Tracks</summary>
+      <div class="links">
+        <a href="#track-001">Track 001 — Neon Dawn</a>
+        <a href="#track-002">Track 002 — Blue Pulse</a>
+        <a href="#track-003">Track 003 — Glass Echo</a>
+        <a href="#track-004">Track 004 — Midnight Grid</a>
+        <a href="#track-005">Track 005 — Quantum Drift</a>
+        <a href="#track-006">Track 006 — Steel Waves</a>
+        <a href="#track-007">Track 007 — Sapphire Bloom</a>
+        <a href="#track-008">Track 008 — Deep Cascade</a>
+        <a href="#track-009">Track 009 — Orbital Light</a>
+        <a href="#track-010">Track 010 — Neon Horizon</a>
+        <a href="#track-011">Track 011 — Crystal Path</a>
+        <a href="#track-012">Track 012 — Glass Depth</a>
+        <a href="#track-013">Track 013 — Blue Circuit</a>
+        <a href="#track-014">Track 014 — Shadow Bloom</a>
+        <a href="#track-015">Track 015 — Velvet Current</a>
+        <a href="#track-016">Track 016 — Lunar Steel</a>
+        <a href="#track-017">Track 017 — Prism Echo</a>
+        <a href="#track-018">Track 018 — Ocean Byte</a>
+        <a href="#track-019">Track 019 — Night Logic</a>
+        <a href="#track-020">Track 020 — Aurora Pulse</a>
+        <a href="#track-021">Track 021 — Cobalt Drift</a>
+        <a href="#track-022">Track 022 — Grid Bloom</a>
+        <a href="#track-023">Track 023 — Neon Flow</a>
+        <a href="#track-024">Track 024 — Blue Halo</a>
+        <a href="#track-025">Track 025 — Sapphire Echo</a>
+        <a href="#track-026">Track 026 — Crystal Bloom</a>
+        <a href="#track-027">Track 027 — Velvet Grid</a>
+        <a href="#track-028">Track 028 — Polar Light</a>
+        <a href="#track-029">Track 029 — Steel Bloom</a>
+        <a href="#track-030">Track 030 — Neon Mirage</a>
+        <a href="#track-031">Track 031 — Deep Prism</a>
+        <a href="#track-032">Track 032 — Quantum Glass</a>
+        <a href="#track-033">Track 033 — Blue Orbit</a>
+        <a href="#track-034">Track 034 — Night Pulse</a>
+        <a href="#track-035">Track 035 — Ocean Prism</a>
+        <a href="#track-036">Track 036 — Velvet Echo</a>
+        <a href="#track-037">Track 037 — Aria Grid</a>
+        <a href="#track-038">Track 038 — Cobalt Flow</a>
+        <a href="#track-039">Track 039 — Neon Tide</a>
+        <a href="#track-040">Track 040 — Prism Current</a>
+        <a href="#track-041">Track 041 — Glass Orbit</a>
+        <a href="#track-042">Track 042 — Blue Lattice</a>
+        <a href="#track-043">Track 043 — Night Echo</a>
+        <a href="#track-044">Track 044 — Ocean Byte</a>
+        <a href="#track-045">Track 045 — Neon Bloom</a>
+        <a href="#track-046">Track 046 — Steel Pulse</a>
+        <a href="#track-047">Track 047 — Prism Halo</a>
+        <a href="#track-048">Track 048 — Velvet Tide</a>
+        <a href="#track-049">Track 049 — Crystal Dawn</a>
+        <a href="#track-050">Track 050 — Quantum Horizon</a>
+        <a href="#track-051">Track 051 — Neon Depth</a>
+        <a href="#track-052">Track 052 — Blue Vector</a>
+        <a href="#track-053">Track 053 — Glass River</a>
+        <a href="#track-054">Track 054 — Midnight Path</a>
+        <a href="#track-055">Track 055 — Quantum Flow</a>
+        <a href="#track-056">Track 056 — Steel Orbit</a>
+        <a href="#track-057">Track 057 — Sapphire Tide</a>
+        <a href="#track-058">Track 058 — Deep Mirage</a>
+        <a href="#track-059">Track 059 — Orbital Glow</a>
+        <a href="#track-060">Track 060 — Neon Current</a>
+        <a href="#track-061">Track 061 — Crystal Grid</a>
+        <a href="#track-062">Track 062 — Glass Orbit</a>
+        <a href="#track-063">Track 063 — Blue Logic</a>
+        <a href="#track-064">Track 064 — Shadow Tide</a>
+        <a href="#track-065">Track 065 — Velvet Bloom</a>
+        <a href="#track-066">Track 066 — Lunar Echo</a>
+        <a href="#track-067">Track 067 — Prism Drift</a>
+        <a href="#track-068">Track 068 — Ocean Light</a>
+        <a href="#track-069">Track 069 — Night Vector</a>
+        <a href="#track-070">Track 070 — Aurora Flow</a>
+        <a href="#track-071">Track 071 — Cobalt Orbit</a>
+        <a href="#track-072">Track 072 — Grid Tide</a>
+        <a href="#track-073">Track 073 — Neon Prism</a>
+        <a href="#track-074">Track 074 — Blue Halo</a>
+        <a href="#track-075">Track 075 — Sapphire Echo</a>
+        <a href="#track-076">Track 076 — Crystal Depth</a>
+        <a href="#track-077">Track 077 — Velvet Grid</a>
+        <a href="#track-078">Track 078 — Polar Flow</a>
+        <a href="#track-079">Track 079 — Steel Bloom</a>
+        <a href="#track-080">Track 080 — Neon Mirage</a>
+        <a href="#track-081">Track 081 — Deep Prism</a>
+        <a href="#track-082">Track 082 — Quantum Glass</a>
+        <a href="#track-083">Track 083 — Blue Orbit</a>
+        <a href="#track-084">Track 084 — Night Pulse</a>
+        <a href="#track-085">Track 085 — Ocean Prism</a>
+        <a href="#track-086">Track 086 — Velvet Echo</a>
+        <a href="#track-087">Track 087 — Aria Grid</a>
+        <a href="#track-088">Track 088 — Cobalt Flow</a>
+        <a href="#track-089">Track 089 — Neon Tide</a>
+        <a href="#track-090">Track 090 — Prism Current</a>
+        <a href="#track-091">Track 091 — Glass Orbit</a>
+        <a href="#track-092">Track 092 — Blue Lattice</a>
+        <a href="#track-093">Track 093 — Night Echo</a>
+        <a href="#track-094">Track 094 — Ocean Byte</a>
+        <a href="#track-095">Track 095 — Neon Bloom</a>
+        <a href="#track-096">Track 096 — Steel Pulse</a>
+        <a href="#track-097">Track 097 — Prism Halo</a>
+        <a href="#track-098">Track 098 — Velvet Tide</a>
+        <a href="#track-099">Track 099 — Crystal Dawn</a>
+        <a href="#track-100">Track 100 — Quantum Horizon</a>
+        <a href="#track-101">Track 101 — Neon Depth</a>
+        <a href="#track-102">Track 102 — Blue Vector</a>
+        <a href="#track-103">Track 103 — Glass River</a>
+        <a href="#track-104">Track 104 — Midnight Path</a>
+        <a href="#track-105">Track 105 — Quantum Flow</a>
+        <a href="#track-106">Track 106 — Steel Orbit</a>
+        <a href="#track-107">Track 107 — Sapphire Tide</a>
+        <a href="#track-108">Track 108 — Deep Mirage</a>
+        <a href="#track-109">Track 109 — Orbital Glow</a>
+        <a href="#track-110">Track 110 — Neon Current</a>
+        <a href="#track-111">Track 111 — Crystal Grid</a>
+        <a href="#track-112">Track 112 — Glass Orbit</a>
+        <a href="#track-113">Track 113 — Blue Logic</a>
+        <a href="#track-114">Track 114 — Shadow Tide</a>
+        <a href="#track-115">Track 115 — Velvet Bloom</a>
+        <a href="#track-116">Track 116 — Lunar Echo</a>
+        <a href="#track-117">Track 117 — Prism Drift</a>
+        <a href="#track-118">Track 118 — Ocean Light</a>
+        <a href="#track-119">Track 119 — Night Vector</a>
+        <a href="#track-120">Track 120 — Aurora Flow</a>
+        <a href="#track-121">Track 121 — Cobalt Orbit</a>
+        <a href="#track-122">Track 122 — Grid Tide</a>
+        <a href="#track-123">Track 123 — Neon Prism</a>
+        <a href="#track-124">Track 124 — Blue Halo</a>
+        <a href="#track-125">Track 125 — Sapphire Echo</a>
+        <a href="#track-126">Track 126 — Crystal Depth</a>
+        <a href="#track-127">Track 127 — Velvet Grid</a>
+        <a href="#track-128">Track 128 — Polar Flow</a>
+        <a href="#track-129">Track 129 — Steel Bloom</a>
+        <a href="#track-130">Track 130 — Neon Mirage</a>
+        <a href="#track-131">Track 131 — Deep Prism</a>
+        <a href="#track-132">Track 132 — Quantum Glass</a>
+        <a href="#track-133">Track 133 — Blue Orbit</a>
+        <a href="#track-134">Track 134 — Night Pulse</a>
+        <a href="#track-135">Track 135 — Ocean Prism</a>
+        <a href="#track-136">Track 136 — Velvet Echo</a>
+        <a href="#track-137">Track 137 — Aria Grid</a>
+        <a href="#track-138">Track 138 — Cobalt Flow</a>
+        <a href="#track-139">Track 139 — Neon Tide</a>
+        <a href="#track-140">Track 140 — Prism Current</a>
+        <a href="#track-141">Track 141 — Glass Orbit</a>
+        <a href="#track-142">Track 142 — Blue Lattice</a>
+        <a href="#track-143">Track 143 — Night Echo</a>
+        <a href="#track-144">Track 144 — Ocean Byte</a>
+        <a href="#track-145">Track 145 — Neon Bloom</a>
+        <a href="#track-146">Track 146 — Steel Pulse</a>
+        <a href="#track-147">Track 147 — Prism Halo</a>
+        <a href="#track-148">Track 148 — Velvet Tide</a>
+        <a href="#track-149">Track 149 — Crystal Dawn</a>
+        <a href="#track-150">Track 150 — Quantum Horizon</a>
+        <a href="#track-151">Track 151 — Neon Depth</a>
+        <a href="#track-152">Track 152 — Blue Vector</a>
+        <a href="#track-153">Track 153 — Glass River</a>
+        <a href="#track-154">Track 154 — Midnight Path</a>
+        <a href="#track-155">Track 155 — Quantum Flow</a>
+        <a href="#track-156">Track 156 — Steel Orbit</a>
+        <a href="#track-157">Track 157 — Sapphire Tide</a>
+        <a href="#track-158">Track 158 — Deep Mirage</a>
+        <a href="#track-159">Track 159 — Orbital Glow</a>
+        <a href="#track-160">Track 160 — Neon Current</a>
+        <a href="#track-161">Track 161 — Crystal Grid</a>
+        <a href="#track-162">Track 162 — Glass Orbit</a>
+        <a href="#track-163">Track 163 — Blue Logic</a>
+        <a href="#track-164">Track 164 — Shadow Tide</a>
+        <a href="#track-165">Track 165 — Velvet Bloom</a>
+        <a href="#track-166">Track 166 — Lunar Echo</a>
+        <a href="#track-167">Track 167 — Prism Drift</a>
+        <a href="#track-168">Track 168 — Ocean Light</a>
+        <a href="#track-169">Track 169 — Night Vector</a>
+        <a href="#track-170">Track 170 — Aurora Flow</a>
+        <a href="#track-171">Track 171 — Cobalt Orbit</a>
+        <a href="#track-172">Track 172 — Grid Tide</a>
+        <a href="#track-173">Track 173 — Neon Prism</a>
+        <a href="#track-174">Track 174 — Blue Halo</a>
+        <a href="#track-175">Track 175 — Sapphire Echo</a>
+        <a href="#track-176">Track 176 — Crystal Depth</a>
+        <a href="#track-177">Track 177 — Velvet Grid</a>
+        <a href="#track-178">Track 178 — Polar Flow</a>
+        <a href="#track-179">Track 179 — Steel Bloom</a>
+        <a href="#track-180">Track 180 — Neon Mirage</a>
+        <a href="#track-181">Track 181 — Deep Prism</a>
+        <a href="#track-182">Track 182 — Quantum Glass</a>
+        <a href="#track-183">Track 183 — Blue Orbit</a>
+        <a href="#track-184">Track 184 — Night Pulse</a>
+        <a href="#track-185">Track 185 — Ocean Prism</a>
+        <a href="#track-186">Track 186 — Velvet Echo</a>
+        <a href="#track-187">Track 187 — Aria Grid</a>
+        <a href="#track-188">Track 188 — Cobalt Flow</a>
+        <a href="#track-189">Track 189 — Neon Tide</a>
+        <a href="#track-190">Track 190 — Prism Current</a>
+        <a href="#track-191">Track 191 — Glass Orbit</a>
+        <a href="#track-192">Track 192 — Blue Lattice</a>
+        <a href="#track-193">Track 193 — Night Echo</a>
+        <a href="#track-194">Track 194 — Ocean Byte</a>
+        <a href="#track-195">Track 195 — Neon Bloom</a>
+        <a href="#track-196">Track 196 — Steel Pulse</a>
+        <a href="#track-197">Track 197 — Prism Halo</a>
+        <a href="#track-198">Track 198 — Velvet Tide</a>
+        <a href="#track-199">Track 199 — Crystal Dawn</a>
+        <a href="#track-200">Track 200 — Quantum Horizon</a>
+      </div>
+    </details>
+  </aside>
+  <main class="content-wrap">
+  <section class="hero">
+    <div class="hero-orb">
+      <div class="ring r1"></div>
+      <div class="ring r2"></div>
+      <div class="ring r3"></div>
+      <div class="orb"></div>
+    </div>
+    <div class="hero-content">
+      <h1>Premium 3D Music Experience</h1>
+      <p>Deep black blue style, animated sound vibes.</p>
+      <div class="actions">
+        <a class="btn primary" href="#showcase">Explore</a>
+        <a class="btn ghost" href="#features">Features</a>
+      </div>
+    </div>
+  </section>
+  <section class="ai-intro container">
+    <h2>AI Music</h2>
+    <div class="ai-copy">
+      <p>AI music blends algorithmic creativity with human taste, generating melody, harmony, and rhythm in new ways. It enhances production and inspires unique aesthetics.</p>
+      <p>Our black blue style focuses on depth, clarity, and glow. Visual motion mirrors audio texture—pulses, sweeps, and crescendos—forming a premium sensory experience.</p>
+      <p>Whether ambient, electronic, or cinematic, AI-assisted composition can iterate quickly, explore patterns, and shape sound design with precision.</p>
+      <p>We present a curated collection of 200 tracks to showcase range and mood. Use the player controls to enjoy each piece, organized into volumes for smooth browsing.</p>
+      <p>All visuals here are pure HTML + CSS. The animations use gradients, transforms, and keyframes to create a 3D feeling without any scripts.</p>
+    </div>
+  </section>
+  <section class="now-playing container">
+    <div class="vinyl"><div class="spindle"></div></div>
+    <div class="player">
+      <audio controls>
+        <source src="" type="audio/mpeg">
+      </audio>
+    </div>
+  </section>
+  <section class="tracks-section container">
+    <h2>AI Tracks (200)</h2>
+    <details id="volume-1" class="volume" open>
+      <summary>Volume 1 — Tracks 001–050</summary>
+      <div class="tracks">
+        <div id="vol1-001-010"></div>
+        <span id="track-001" class="anchor"></span><div class="track"><span>AI Track 001 — Neon Dawn</span><audio controls preload="none" src="media/ai-track-001.mp3"></audio></div>
+        <div class="track"><span>AI Track 002 — Blue Pulse</span><audio controls preload="none" src="media/ai-track-002.mp3"></audio></div>
+        <div class="track"><span>AI Track 003 — Glass Echo</span><audio controls preload="none" src="media/ai-track-003.mp3"></audio></div>
+        <div class="track"><span>AI Track 004 — Midnight Grid</span><audio controls preload="none" src="media/ai-track-004.mp3"></audio></div>
+        <div class="track"><span>AI Track 005 — Quantum Drift</span><audio controls preload="none" src="media/ai-track-005.mp3"></audio></div>
+        <div class="track"><span>AI Track 006 — Steel Waves</span><audio controls preload="none" src="media/ai-track-006.mp3"></audio></div>
+        <div class="track"><span>AI Track 007 — Sapphire Bloom</span><audio controls preload="none" src="media/ai-track-007.mp3"></audio></div>
+        <div class="track"><span>AI Track 008 — Deep Cascade</span><audio controls preload="none" src="media/ai-track-008.mp3"></audio></div>
+        <div class="track"><span>AI Track 009 — Orbital Light</span><audio controls preload="none" src="media/ai-track-009.mp3"></audio></div>
+        <div class="track"><span>AI Track 010 — Neon Horizon</span><audio controls preload="none" src="media/ai-track-010.mp3"></audio></div>
+        <div id="vol1-011-020"></div>
+        <span id="track-011" class="anchor"></span><div class="track"><span>AI Track 011 — Crystal Path</span><audio controls preload="none" src="media/ai-track-011.mp3"></audio></div>
+        <div class="track"><span>AI Track 012 — Glass Depth</span><audio controls preload="none" src="media/ai-track-012.mp3"></audio></div>
+        <div class="track"><span>AI Track 013 — Blue Circuit</span><audio controls preload="none" src="media/ai-track-013.mp3"></audio></div>
+        <div class="track"><span>AI Track 014 — Shadow Bloom</span><audio controls preload="none" src="media/ai-track-014.mp3"></audio></div>
+        <div class="track"><span>AI Track 015 — Velvet Current</span><audio controls preload="none" src="media/ai-track-015.mp3"></audio></div>
+        <div class="track"><span>AI Track 016 — Lunar Steel</span><audio controls preload="none" src="media/ai-track-016.mp3"></audio></div>
+        <div class="track"><span>AI Track 017 — Prism Echo</span><audio controls preload="none" src="media/ai-track-017.mp3"></audio></div>
+        <div class="track"><span>AI Track 018 — Ocean Byte</span><audio controls preload="none" src="media/ai-track-018.mp3"></audio></div>
+        <div class="track"><span>AI Track 019 — Night Logic</span><audio controls preload="none" src="media/ai-track-019.mp3"></audio></div>
+        <div class="track"><span>AI Track 020 — Aurora Pulse</span><audio controls preload="none" src="media/ai-track-020.mp3"></audio></div>
+        <div id="vol1-021-030"></div>
+        <span id="track-021" class="anchor"></span><div class="track"><span>AI Track 021 — Cobalt Drift</span><audio controls preload="none" src="media/ai-track-021.mp3"></audio></div>
+        <div class="track"><span>AI Track 022 — Grid Bloom</span><audio controls preload="none" src="media/ai-track-022.mp3"></audio></div>
+        <div class="track"><span>AI Track 023 — Neon Flow</span><audio controls preload="none" src="media/ai-track-023.mp3"></audio></div>
+        <div class="track"><span>AI Track 024 — Blue Halo</span><audio controls preload="none" src="media/ai-track-024.mp3"></audio></div>
+        <div class="track"><span>AI Track 025 — Sapphire Echo</span><audio controls preload="none" src="media/ai-track-025.mp3"></audio></div>
+        <div class="track"><span>AI Track 026 — Crystal Bloom</span><audio controls preload="none" src="media/ai-track-026.mp3"></audio></div>
+        <div class="track"><span>AI Track 027 — Velvet Grid</span><audio controls preload="none" src="media/ai-track-027.mp3"></audio></div>
+        <div class="track"><span>AI Track 028 — Polar Light</span><audio controls preload="none" src="media/ai-track-028.mp3"></audio></div>
+        <div class="track"><span>AI Track 029 — Steel Bloom</span><audio controls preload="none" src="media/ai-track-029.mp3"></audio></div>
+        <div class="track"><span>AI Track 030 — Neon Mirage</span><audio controls preload="none" src="media/ai-track-030.mp3"></audio></div>
+        <div id="vol1-031-040"></div>
+        <span id="track-031" class="anchor"></span><div class="track"><span>AI Track 031 — Deep Prism</span><audio controls preload="none" src="media/ai-track-031.mp3"></audio></div>
+        <div class="track"><span>AI Track 032 — Quantum Glass</span><audio controls preload="none" src="media/ai-track-032.mp3"></audio></div>
+        <div class="track"><span>AI Track 033 — Blue Orbit</span><audio controls preload="none" src="media/ai-track-033.mp3"></audio></div>
+        <div class="track"><span>AI Track 034 — Night Pulse</span><audio controls preload="none" src="media/ai-track-034.mp3"></audio></div>
+        <div class="track"><span>AI Track 035 — Ocean Prism</span><audio controls preload="none" src="media/ai-track-035.mp3"></audio></div>
+        <div class="track"><span>AI Track 036 — Velvet Echo</span><audio controls preload="none" src="media/ai-track-036.mp3"></audio></div>
+        <div class="track"><span>AI Track 037 — Aria Grid</span><audio controls preload="none" src="media/ai-track-037.mp3"></audio></div>
+        <div class="track"><span>AI Track 038 — Cobalt Flow</span><audio controls preload="none" src="media/ai-track-038.mp3"></audio></div>
+        <div class="track"><span>AI Track 039 — Neon Tide</span><audio controls preload="none" src="media/ai-track-039.mp3"></audio></div>
+        <div class="track"><span>AI Track 040 — Prism Current</span><audio controls preload="none" src="media/ai-track-040.mp3"></audio></div>
+        <div id="vol1-041-050"></div>
+        <span id="track-041" class="anchor"></span><div class="track"><span>AI Track 041 — Glass Orbit</span><audio controls preload="none" src="media/ai-track-041.mp3"></audio></div>
+        <div class="track"><span>AI Track 042 — Blue Lattice</span><audio controls preload="none" src="media/ai-track-042.mp3"></audio></div>
+        <div class="track"><span>AI Track 043 — Night Echo</span><audio controls preload="none" src="media/ai-track-043.mp3"></audio></div>
+        <div class="track"><span>AI Track 044 — Ocean Byte</span><audio controls preload="none" src="media/ai-track-044.mp3"></audio></div>
+        <div class="track"><span>AI Track 045 — Neon Bloom</span><audio controls preload="none" src="media/ai-track-045.mp3"></audio></div>
+        <div class="track"><span>AI Track 046 — Steel Pulse</span><audio controls preload="none" src="media/ai-track-046.mp3"></audio></div>
+        <div class="track"><span>AI Track 047 — Prism Halo</span><audio controls preload="none" src="media/ai-track-047.mp3"></audio></div>
+        <div class="track"><span>AI Track 048 — Velvet Tide</span><audio controls preload="none" src="media/ai-track-048.mp3"></audio></div>
+        <div class="track"><span>AI Track 049 — Crystal Dawn</span><audio controls preload="none" src="media/ai-track-049.mp3"></audio></div>
+        <div class="track"><span>AI Track 050 — Quantum Horizon</span><audio controls preload="none" src="media/ai-track-050.mp3"></audio></div>
+      </div>
+    </details>
+    <details id="volume-2" class="volume">
+      <summary>Volume 2 — Tracks 051–100</summary>
+      <div class="tracks">
+        <div id="vol2-051-060"></div>
+        <span id="track-051" class="anchor"></span><div class="track"><span>AI Track 051 — Neon Depth</span><audio controls preload="none" src="media/ai-track-051.mp3"></audio></div>
+        <div class="track"><span>AI Track 052 — Blue Vector</span><audio controls preload="none" src="media/ai-track-052.mp3"></audio></div>
+        <div class="track"><span>AI Track 053 — Glass River</span><audio controls preload="none" src="media/ai-track-053.mp3"></audio></div>
+        <div class="track"><span>AI Track 054 — Midnight Path</span><audio controls preload="none" src="media/ai-track-054.mp3"></audio></div>
+        <div class="track"><span>AI Track 055 — Quantum Flow</span><audio controls preload="none" src="media/ai-track-055.mp3"></audio></div>
+        <div class="track"><span>AI Track 056 — Steel Orbit</span><audio controls preload="none" src="media/ai-track-056.mp3"></audio></div>
+        <div class="track"><span>AI Track 057 — Sapphire Tide</span><audio controls preload="none" src="media/ai-track-057.mp3"></audio></div>
+        <div class="track"><span>AI Track 058 — Deep Mirage</span><audio controls preload="none" src="media/ai-track-058.mp3"></audio></div>
+        <div class="track"><span>AI Track 059 — Orbital Glow</span><audio controls preload="none" src="media/ai-track-059.mp3"></audio></div>
+        <div class="track"><span>AI Track 060 — Neon Current</span><audio controls preload="none" src="media/ai-track-060.mp3"></audio></div>
+        <div id="vol2-061-070"></div>
+        <span id="track-061" class="anchor"></span><div class="track"><span>AI Track 061 — Crystal Grid</span><audio controls preload="none" src="media/ai-track-061.mp3"></audio></div>
+        <div class="track"><span>AI Track 062 — Glass Orbit</span><audio controls preload="none" src="media/ai-track-062.mp3"></audio></div>
+        <div class="track"><span>AI Track 063 — Blue Logic</span><audio controls preload="none" src="media/ai-track-063.mp3"></audio></div>
+        <div class="track"><span>AI Track 064 — Shadow Tide</span><audio controls preload="none" src="media/ai-track-064.mp3"></audio></div>
+        <div class="track"><span>AI Track 065 — Velvet Bloom</span><audio controls preload="none" src="media/ai-track-065.mp3"></audio></div>
+        <div class="track"><span>AI Track 066 — Lunar Echo</span><audio controls preload="none" src="media/ai-track-066.mp3"></audio></div>
+        <div class="track"><span>AI Track 067 — Prism Drift</span><audio controls preload="none" src="media/ai-track-067.mp3"></audio></div>
+        <div class="track"><span>AI Track 068 — Ocean Light</span><audio controls preload="none" src="media/ai-track-068.mp3"></audio></div>
+        <div class="track"><span>AI Track 069 — Night Vector</span><audio controls preload="none" src="media/ai-track-069.mp3"></audio></div>
+        <div class="track"><span>AI Track 070 — Aurora Flow</span><audio controls preload="none" src="media/ai-track-070.mp3"></audio></div>
+        <div id="vol2-071-080"></div>
+        <span id="track-071" class="anchor"></span><div class="track"><span>AI Track 071 — Cobalt Orbit</span><audio controls preload="none" src="media/ai-track-071.mp3"></audio></div>
+        <div class="track"><span>AI Track 072 — Grid Tide</span><audio controls preload="none" src="media/ai-track-072.mp3"></audio></div>
+        <div class="track"><span>AI Track 073 — Neon Prism</span><audio controls preload="none" src="media/ai-track-073.mp3"></audio></div>
+        <div class="track"><span>AI Track 074 — Blue Halo</span><audio controls preload="none" src="media/ai-track-074.mp3"></audio></div>
+        <div class="track"><span>AI Track 075 — Sapphire Echo</span><audio controls preload="none" src="media/ai-track-075.mp3"></audio></div>
+        <div class="track"><span>AI Track 076 — Crystal Depth</span><audio controls preload="none" src="media/ai-track-076.mp3"></audio></div>
+        <div class="track"><span>AI Track 077 — Velvet Grid</span><audio controls preload="none" src="media/ai-track-077.mp3"></audio></div>
+        <div class="track"><span>AI Track 078 — Polar Flow</span><audio controls preload="none" src="media/ai-track-078.mp3"></audio></div>
+        <div class="track"><span>AI Track 079 — Steel Bloom</span><audio controls preload="none" src="media/ai-track-079.mp3"></audio></div>
+        <div class="track"><span>AI Track 080 — Neon Mirage</span><audio controls preload="none" src="media/ai-track-080.mp3"></audio></div>
+        <div id="vol2-081-090"></div>
+        <span id="track-081" class="anchor"></span><div class="track"><span>AI Track 081 — Deep Prism</span><audio controls preload="none" src="media/ai-track-081.mp3"></audio></div>
+        <div class="track"><span>AI Track 082 — Quantum Glass</span><audio controls preload="none" src="media/ai-track-082.mp3"></audio></div>
+        <div class="track"><span>AI Track 083 — Blue Orbit</span><audio controls preload="none" src="media/ai-track-083.mp3"></audio></div>
+        <div class="track"><span>AI Track 084 — Night Pulse</span><audio controls preload="none" src="media/ai-track-084.mp3"></audio></div>
+        <div class="track"><span>AI Track 085 — Ocean Prism</span><audio controls preload="none" src="media/ai-track-085.mp3"></audio></div>
+        <div class="track"><span>AI Track 086 — Velvet Echo</span><audio controls preload="none" src="media/ai-track-086.mp3"></audio></div>
+        <div class="track"><span>AI Track 087 — Aria Grid</span><audio controls preload="none" src="media/ai-track-087.mp3"></audio></div>
+        <div class="track"><span>AI Track 088 — Cobalt Flow</span><audio controls preload="none" src="media/ai-track-088.mp3"></audio></div>
+        <div class="track"><span>AI Track 089 — Neon Tide</span><audio controls preload="none" src="media/ai-track-089.mp3"></audio></div>
+        <div class="track"><span>AI Track 090 — Prism Current</span><audio controls preload="none" src="media/ai-track-090.mp3"></audio></div>
+        <div id="vol2-091-100"></div>
+        <span id="track-091" class="anchor"></span><div class="track"><span>AI Track 091 — Glass Orbit</span><audio controls preload="none" src="media/ai-track-091.mp3"></audio></div>
+        <div class="track"><span>AI Track 092 — Blue Lattice</span><audio controls preload="none" src="media/ai-track-092.mp3"></audio></div>
+        <div class="track"><span>AI Track 093 — Night Echo</span><audio controls preload="none" src="media/ai-track-093.mp3"></audio></div>
+        <div class="track"><span>AI Track 094 — Ocean Byte</span><audio controls preload="none" src="media/ai-track-094.mp3"></audio></div>
+        <div class="track"><span>AI Track 095 — Neon Bloom</span><audio controls preload="none" src="media/ai-track-095.mp3"></audio></div>
+        <div class="track"><span>AI Track 096 — Steel Pulse</span><audio controls preload="none" src="media/ai-track-096.mp3"></audio></div>
+        <div class="track"><span>AI Track 097 — Prism Halo</span><audio controls preload="none" src="media/ai-track-097.mp3"></audio></div>
+        <div class="track"><span>AI Track 098 — Velvet Tide</span><audio controls preload="none" src="media/ai-track-098.mp3"></audio></div>
+        <div class="track"><span>AI Track 099 — Crystal Dawn</span><audio controls preload="none" src="media/ai-track-099.mp3"></audio></div>
+        <div class="track"><span>AI Track 100 — Quantum Horizon</span><audio controls preload="none" src="media/ai-track-100.mp3"></audio></div>
+      </div>
+    </details>
+    <details id="volume-3" class="volume">
+      <summary>Volume 3 — Tracks 101–150</summary>
+      <div class="tracks">
+        <div id="vol3-101-110"></div>
+        <span id="track-101" class="anchor"></span><div class="track"><span>AI Track 101 — Neon Depth</span><audio controls preload="none" src="media/ai-track-101.mp3"></audio></div>
+        <div class="track"><span>AI Track 102 — Blue Vector</span><audio controls preload="none" src="media/ai-track-102.mp3"></audio></div>
+        <div class="track"><span>AI Track 103 — Glass River</span><audio controls preload="none" src="media/ai-track-103.mp3"></audio></div>
+        <div class="track"><span>AI Track 104 — Midnight Path</span><audio controls preload="none" src="media/ai-track-104.mp3"></audio></div>
+        <div class="track"><span>AI Track 105 — Quantum Flow</span><audio controls preload="none" src="media/ai-track-105.mp3"></audio></div>
+        <div class="track"><span>AI Track 106 — Steel Orbit</span><audio controls preload="none" src="media/ai-track-106.mp3"></audio></div>
+        <div class="track"><span>AI Track 107 — Sapphire Tide</span><audio controls preload="none" src="media/ai-track-107.mp3"></audio></div>
+        <div class="track"><span>AI Track 108 — Deep Mirage</span><audio controls preload="none" src="media/ai-track-108.mp3"></audio></div>
+        <div class="track"><span>AI Track 109 — Orbital Glow</span><audio controls preload="none" src="media/ai-track-109.mp3"></audio></div>
+        <div class="track"><span>AI Track 110 — Neon Current</span><audio controls preload="none" src="media/ai-track-110.mp3"></audio></div>
+        <div id="vol3-111-120"></div>
+        <span id="track-111" class="anchor"></span><div class="track"><span>AI Track 111 — Crystal Grid</span><audio controls preload="none" src="media/ai-track-111.mp3"></audio></div>
+        <div class="track"><span>AI Track 112 — Glass Orbit</span><audio controls preload="none" src="media/ai-track-112.mp3"></audio></div>
+        <div class="track"><span>AI Track 113 — Blue Logic</span><audio controls preload="none" src="media/ai-track-113.mp3"></audio></div>
+        <div class="track"><span>AI Track 114 — Shadow Tide</span><audio controls preload="none" src="media/ai-track-114.mp3"></audio></div>
+        <div class="track"><span>AI Track 115 — Velvet Bloom</span><audio controls preload="none" src="media/ai-track-115.mp3"></audio></div>
+        <div class="track"><span>AI Track 116 — Lunar Echo</span><audio controls preload="none" src="media/ai-track-116.mp3"></audio></div>
+        <div class="track"><span>AI Track 117 — Prism Drift</span><audio controls preload="none" src="media/ai-track-117.mp3"></audio></div>
+        <div class="track"><span>AI Track 118 — Ocean Light</span><audio controls preload="none" src="media/ai-track-118.mp3"></audio></div>
+        <div class="track"><span>AI Track 119 — Night Vector</span><audio controls preload="none" src="media/ai-track-119.mp3"></audio></div>
+        <div class="track"><span>AI Track 120 — Aurora Flow</span><audio controls preload="none" src="media/ai-track-120.mp3"></audio></div>
+        <div id="vol3-121-130"></div>
+        <span id="track-121" class="anchor"></span><div class="track"><span>AI Track 121 — Cobalt Orbit</span><audio controls preload="none" src="media/ai-track-121.mp3"></audio></div>
+        <div class="track"><span>AI Track 122 — Grid Tide</span><audio controls preload="none" src="media/ai-track-122.mp3"></audio></div>
+        <div class="track"><span>AI Track 123 — Neon Prism</span><audio controls preload="none" src="media/ai-track-123.mp3"></audio></div>
+        <div class="track"><span>AI Track 124 — Blue Halo</span><audio controls preload="none" src="media/ai-track-124.mp3"></audio></div>
+        <div class="track"><span>AI Track 125 — Sapphire Echo</span><audio controls preload="none" src="media/ai-track-125.mp3"></audio></div>
+        <div class="track"><span>AI Track 126 — Crystal Depth</span><audio controls preload="none" src="media/ai-track-126.mp3"></audio></div>
+        <div class="track"><span>AI Track 127 — Velvet Grid</span><audio controls preload="none" src="media/ai-track-127.mp3"></audio></div>
+        <div class="track"><span>AI Track 128 — Polar Flow</span><audio controls preload="none" src="media/ai-track-128.mp3"></audio></div>
+        <div class="track"><span>AI Track 129 — Steel Bloom</span><audio controls preload="none" src="media/ai-track-129.mp3"></audio></div>
+        <div class="track"><span>AI Track 130 — Neon Mirage</span><audio controls preload="none" src="media/ai-track-130.mp3"></audio></div>
+        <div id="vol3-131-140"></div>
+        <span id="track-131" class="anchor"></span><div class="track"><span>AI Track 131 — Deep Prism</span><audio controls preload="none" src="media/ai-track-131.mp3"></audio></div>
+        <div class="track"><span>AI Track 132 — Quantum Glass</span><audio controls preload="none" src="media/ai-track-132.mp3"></audio></div>
+        <div class="track"><span>AI Track 133 — Blue Orbit</span><audio controls preload="none" src="media/ai-track-133.mp3"></audio></div>
+        <div class="track"><span>AI Track 134 — Night Pulse</span><audio controls preload="none" src="media/ai-track-134.mp3"></audio></div>
+        <div class="track"><span>AI Track 135 — Ocean Prism</span><audio controls preload="none" src="media/ai-track-135.mp3"></audio></div>
+        <div class="track"><span>AI Track 136 — Velvet Echo</span><audio controls preload="none" src="media/ai-track-136.mp3"></audio></div>
+        <div class="track"><span>AI Track 137 — Aria Grid</span><audio controls preload="none" src="media/ai-track-137.mp3"></audio></div>
+        <div class="track"><span>AI Track 138 — Cobalt Flow</span><audio controls preload="none" src="media/ai-track-138.mp3"></audio></div>
+        <div class="track"><span>AI Track 139 — Neon Tide</span><audio controls preload="none" src="media/ai-track-139.mp3"></audio></div>
+        <div class="track"><span>AI Track 140 — Prism Current</span><audio controls preload="none" src="media/ai-track-140.mp3"></audio></div>
+        <div id="vol3-141-150"></div>
+        <span id="track-141" class="anchor"></span><div class="track"><span>AI Track 141 — Glass Orbit</span><audio controls preload="none" src="media/ai-track-141.mp3"></audio></div>
+        <div class="track"><span>AI Track 142 — Blue Lattice</span><audio controls preload="none" src="media/ai-track-142.mp3"></audio></div>
+        <div class="track"><span>AI Track 143 — Night Echo</span><audio controls preload="none" src="media/ai-track-143.mp3"></audio></div>
+        <div class="track"><span>AI Track 144 — Ocean Byte</span><audio controls preload="none" src="media/ai-track-144.mp3"></audio></div>
+        <div class="track"><span>AI Track 145 — Neon Bloom</span><audio controls preload="none" src="media/ai-track-145.mp3"></audio></div>
+        <div class="track"><span>AI Track 146 — Steel Pulse</span><audio controls preload="none" src="media/ai-track-146.mp3"></audio></div>
+        <div class="track"><span>AI Track 147 — Prism Halo</span><audio controls preload="none" src="media/ai-track-147.mp3"></audio></div>
+        <div class="track"><span>AI Track 148 — Velvet Tide</span><audio controls preload="none" src="media/ai-track-148.mp3"></audio></div>
+        <div class="track"><span>AI Track 149 — Crystal Dawn</span><audio controls preload="none" src="media/ai-track-149.mp3"></audio></div>
+        <div class="track"><span>AI Track 150 — Quantum Horizon</span><audio controls preload="none" src="media/ai-track-150.mp3"></audio></div>
+      </div>
+    </details>
+    <details id="volume-4" class="volume">
+      <summary>Volume 4 — Tracks 151–200</summary>
+      <div class="tracks">
+        <div id="vol4-151-160"></div>
+        <span id="track-151" class="anchor"></span><div class="track"><span>AI Track 151 — Neon Depth</span><audio controls preload="none" src="media/ai-track-151.mp3"></audio></div>
+        <div class="track"><span>AI Track 152 — Blue Vector</span><audio controls preload="none" src="media/ai-track-152.mp3"></audio></div>
+        <div class="track"><span>AI Track 153 — Glass River</span><audio controls preload="none" src="media/ai-track-153.mp3"></audio></div>
+        <div class="track"><span>AI Track 154 — Midnight Path</span><audio controls preload="none" src="media/ai-track-154.mp3"></audio></div>
+        <div class="track"><span>AI Track 155 — Quantum Flow</span><audio controls preload="none" src="media/ai-track-155.mp3"></audio></div>
+        <div class="track"><span>AI Track 156 — Steel Orbit</span><audio controls preload="none" src="media/ai-track-156.mp3"></audio></div>
+        <div class="track"><span>AI Track 157 — Sapphire Tide</span><audio controls preload="none" src="media/ai-track-157.mp3"></audio></div>
+        <div class="track"><span>AI Track 158 — Deep Mirage</span><audio controls preload="none" src="media/ai-track-158.mp3"></audio></div>
+        <div class="track"><span>AI Track 159 — Orbital Glow</span><audio controls preload="none" src="media/ai-track-159.mp3"></audio></div>
+        <div class="track"><span>AI Track 160 — Neon Current</span><audio controls preload="none" src="media/ai-track-160.mp3"></audio></div>
+        <div id="vol4-161-170"></div>
+        <span id="track-161" class="anchor"></span><div class="track"><span>AI Track 161 — Crystal Grid</span><audio controls preload="none" src="media/ai-track-161.mp3"></audio></div>
+        <div class="track"><span>AI Track 162 — Glass Orbit</span><audio controls preload="none" src="media/ai-track-162.mp3"></audio></div>
+        <div class="track"><span>AI Track 163 — Blue Logic</span><audio controls preload="none" src="media/ai-track-163.mp3"></audio></div>
+        <div class="track"><span>AI Track 164 — Shadow Tide</span><audio controls preload="none" src="media/ai-track-164.mp3"></audio></div>
+        <div class="track"><span>AI Track 165 — Velvet Bloom</span><audio controls preload="none" src="media/ai-track-165.mp3"></audio></div>
+        <div class="track"><span>AI Track 166 — Lunar Echo</span><audio controls preload="none" src="media/ai-track-166.mp3"></audio></div>
+        <div class="track"><span>AI Track 167 — Prism Drift</span><audio controls preload="none" src="media/ai-track-167.mp3"></audio></div>
+        <div class="track"><span>AI Track 168 — Ocean Light</span><audio controls preload="none" src="media/ai-track-168.mp3"></audio></div>
+        <div class="track"><span>AI Track 169 — Night Vector</span><audio controls preload="none" src="media/ai-track-169.mp3"></audio></div>
+        <div class="track"><span>AI Track 170 — Aurora Flow</span><audio controls preload="none" src="media/ai-track-170.mp3"></audio></div>
+        <div id="vol4-171-180"></div>
+        <span id="track-171" class="anchor"></span><div class="track"><span>AI Track 171 — Cobalt Orbit</span><audio controls preload="none" src="media/ai-track-171.mp3"></audio></div>
+        <div class="track"><span>AI Track 172 — Grid Tide</span><audio controls preload="none" src="media/ai-track-172.mp3"></audio></div>
+        <div class="track"><span>AI Track 173 — Neon Prism</span><audio controls preload="none" src="media/ai-track-173.mp3"></audio></div>
+        <div class="track"><span>AI Track 174 — Blue Halo</span><audio controls preload="none" src="media/ai-track-174.mp3"></audio></div>
+        <div class="track"><span>AI Track 175 — Sapphire Echo</span><audio controls preload="none" src="media/ai-track-175.mp3"></audio></div>
+        <div class="track"><span>AI Track 176 — Crystal Depth</span><audio controls preload="none" src="media/ai-track-176.mp3"></audio></div>
+        <div class="track"><span>AI Track 177 — Velvet Grid</span><audio controls preload="none" src="media/ai-track-177.mp3"></audio></div>
+        <div class="track"><span>AI Track 178 — Polar Flow</span><audio controls preload="none" src="media/ai-track-178.mp3"></audio></div>
+        <div class="track"><span>AI Track 179 — Steel Bloom</span><audio controls preload="none" src="media/ai-track-179.mp3"></audio></div>
+        <div class="track"><span>AI Track 180 — Neon Mirage</span><audio controls preload="none" src="media/ai-track-180.mp3"></audio></div>
+        <div id="vol4-181-190"></div>
+        <span id="track-181" class="anchor"></span><div class="track"><span>AI Track 181 — Deep Prism</span><audio controls preload="none" src="media/ai-track-181.mp3"></audio></div>
+        <div class="track"><span>AI Track 182 — Quantum Glass</span><audio controls preload="none" src="media/ai-track-182.mp3"></audio></div>
+        <div class="track"><span>AI Track 183 — Blue Orbit</span><audio controls preload="none" src="media/ai-track-183.mp3"></audio></div>
+        <div class="track"><span>AI Track 184 — Night Pulse</span><audio controls preload="none" src="media/ai-track-184.mp3"></audio></div>
+        <div class="track"><span>AI Track 185 — Ocean Prism</span><audio controls preload="none" src="media/ai-track-185.mp3"></audio></div>
+        <div class="track"><span>AI Track 186 — Velvet Echo</span><audio controls preload="none" src="media/ai-track-186.mp3"></audio></div>
+        <div class="track"><span>AI Track 187 — Aria Grid</span><audio controls preload="none" src="media/ai-track-187.mp3"></audio></div>
+        <div class="track"><span>AI Track 188 — Cobalt Flow</span><audio controls preload="none" src="media/ai-track-188.mp3"></audio></div>
+        <div class="track"><span>AI Track 189 — Neon Tide</span><audio controls preload="none" src="media/ai-track-189.mp3"></audio></div>
+        <div class="track"><span>AI Track 190 — Prism Current</span><audio controls preload="none" src="media/ai-track-190.mp3"></audio></div>
+        <div id="vol4-191-200"></div>
+        <span id="track-191" class="anchor"></span><div class="track"><span>AI Track 191 — Glass Orbit</span><audio controls preload="none" src="media/ai-track-191.mp3"></audio></div>
+        <div class="track"><span>AI Track 192 — Blue Lattice</span><audio controls preload="none" src="media/ai-track-192.mp3"></audio></div>
+        <div class="track"><span>AI Track 193 — Night Echo</span><audio controls preload="none" src="media/ai-track-193.mp3"></audio></div>
+        <div class="track"><span>AI Track 194 — Ocean Byte</span><audio controls preload="none" src="media/ai-track-194.mp3"></audio></div>
+        <div class="track"><span>AI Track 195 — Neon Bloom</span><audio controls preload="none" src="media/ai-track-195.mp3"></audio></div>
+        <div class="track"><span>AI Track 196 — Steel Pulse</span><audio controls preload="none" src="media/ai-track-196.mp3"></audio></div>
+        <div class="track"><span>AI Track 197 — Prism Halo</span><audio controls preload="none" src="media/ai-track-197.mp3"></audio></div>
+        <div class="track"><span>AI Track 198 — Velvet Tide</span><audio controls preload="none" src="media/ai-track-198.mp3"></audio></div>
+        <div class="track"><span>AI Track 199 — Crystal Dawn</span><audio controls preload="none" src="media/ai-track-199.mp3"></audio></div>
+        <div class="track"><span>AI Track 200 — Quantum Horizon</span><audio controls preload="none" src="media/ai-track-200.mp3"></audio></div>
+      </div>
+    </details>
+  </section>
+  <section id="features" class="features container">
+    <div class="feature-card">
+      <div class="icon glow"></div>
+      <h3>Immersive 3D</h3>
+      <p>High-fidelity visuals with dynamic lighting and motion.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon glow"></div>
+      <h3>Luxury Feel</h3>
+      <p>Glass surfaces, soft glow, refined typography.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon glow"></div>
+      <h3>Responsive</h3>
+      <p>Optimized for every device and input method.</p>
+    </div>
+  </section>
+  <section class="visualizer container">
+    <h2>Visualizer</h2>
+    <div class="bars">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+  </section>
+  
+  <section class="cube-section container">
+    <h2>Albums (3D)</h2>
+    <div class="cube-scene">
+      <div class="cube">
+        <div class="face front">A01</div>
+        <div class="face back">A02</div>
+        <div class="face right">A03</div>
+        <div class="face left">A04</div>
+        <div class="face top">A05</div>
+        <div class="face bottom">A06</div>
+      </div>
+    </div>
+  </section>
+  <section class="pricing container">
+    <h2>Pricing</h2>
+    <div class="grid">
+      <div class="price-card">
+        <div class="tier">Starter</div>
+        <div class="price">$29</div>
+        <ul>
+          <li>Single page</li>
+          <li>CSS animations</li>
+          <li>Email support</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <div class="tier">Pro</div>
+        <div class="price">$99</div>
+        <ul>
+          <li>Multi-section</li>
+          <li>Premium styling</li>
+          <li>Priority support</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <div class="tier">Elite</div>
+        <div class="price">$199</div>
+        <ul>
+          <li>Custom design</li>
+          <li>Brand assets</li>
+          <li>White-glove setup</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="testimonials container">
+    <h2>Testimonials</h2>
+    <div class="grid">
+      <div class="quote">
+        <p>Deep, elegant, and mesmerizing visuals.</p>
+        <div class="author">A. Rivera</div>
+      </div>
+      <div class="quote">
+        <p>Luxury feel with flawless performance.</p>
+        <div class="author">K. Martin</div>
+      </div>
+      <div class="quote">
+        <p>Pure CSS, no scripts, yet richly animated.</p>
+        <div class="author">L. Chen</div>
+      </div>
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="brand">Nova<span>Blue</span></div>
+      <div class="legal">© 2026 NovaBlue. All rights reserved.</div>
+    </div>
+  </footer>
+  </main>
+</body>
+</html>
